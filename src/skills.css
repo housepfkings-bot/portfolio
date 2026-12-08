@@ -1,0 +1,129 @@
+.skills-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 80px;
+  margin-top: 49px;
+}
+
+.skills h2 {
+  margin-bottom: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(42px, 4.7vw, 58px);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 1.04;
+}
+
+.skills h2 span {
+  color: var(--orange);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.section-intro {
+  max-width: 310px;
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.skills-download {
+  margin-top: 20px;
+  color: #fffaf3;
+  background: #273e38;
+}
+
+.skills-download:hover {
+  background: var(--orange);
+}
+
+.skills-panel {
+  display: grid;
+  gap: 27px;
+}
+
+.skill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+}
+
+.skill-chip {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  gap: 17px;
+  padding: 0 15px;
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  color: var(--ink);
+  font-size: 11px;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.skill-chip:hover {
+  border-color: #cf8060;
+  background: #f8eee5;
+}
+
+.skill-chip i {
+  color: var(--orange);
+  font-size: 12px;
+  font-style: normal;
+}
+
+.skill-chart {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px 20px;
+}
+
+.skill-level-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 7px;
+  color: var(--ink);
+  font-size: 11px;
+}
+
+.skill-level-label span:last-child {
+  color: var(--muted);
+}
+
+.skill-meter {
+  height: 6px;
+  overflow: hidden;
+  background: var(--line);
+}
+
+.skill-meter span {
+  height: 100%;
+  display: block;
+  background: #273e38;
+}
+
+@media (max-width: 900px) {
+  .skills-layout {
+    gap: 40px;
+  }
+}
+
+@media (max-width: 680px) {
+  .skills-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    margin-top: 35px;
+  }
+
+  .skills h2 {
+    font-size: clamp(43px, 10vw, 60px);
+  }
+
+  .skill-chart {
+    gap: 14px;
+  }
+}

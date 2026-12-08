@@ -1,0 +1,155 @@
+.about-content {
+  display: grid;
+  grid-template-columns: 1.1fr 0.7fr;
+  align-items: end;
+  gap: 60px;
+  margin-top: 50px;
+}
+
+.about h2 {
+  margin-bottom: 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: clamp(44px, 5.2vw, 65px);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 1.04;
+}
+
+.about h2 span {
+  color: var(--orange);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.about-copy {
+  max-width: 370px;
+  padding-bottom: 6px;
+}
+
+.about-copy p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.about-copy p + p {
+  margin-top: 17px;
+}
+
+.about-copy .text-link {
+  margin-top: 12px;
+  font-size: 11px;
+}
+
+.about-stats {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 75px;
+  padding: 24px;
+}
+
+.about-stats::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0 auto 0 50%;
+  width: 100vw;
+  background: #273e38;
+  content: '';
+  transform: translateX(-50%);
+}
+
+.about-stats div {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.about-stats strong {
+  color: #f8f2e7;
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 400;
+  animation: about-stat-drift 2.4s ease-in-out infinite alternate;
+}
+
+.about-stats span {
+  color: #c4c6b8;
+  font-size: 12px;
+  line-height: 1.6;
+  animation: about-stat-drift 2.4s ease-in-out 180ms infinite alternate;
+}
+
+@keyframes about-stat-drift {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-stats strong,
+  .about-stats span {
+    animation: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .about-content {
+    gap: 35px;
+  }
+
+  .about-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 26px;
+    margin-top: 35px;
+  }
+
+  .about h2 {
+    font-size: clamp(43px, 10vw, 60px);
+  }
+
+  .about-copy {
+    max-width: 470px;
+  }
+
+  .about-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 46px;
+  }
+
+  .about-stats strong {
+    font-size: 18px;
+  }
+
+  .about-stats span {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+}
+
+@media (max-width: 390px) {
+  .about-stats {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .about-stats div {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
