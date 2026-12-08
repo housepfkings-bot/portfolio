@@ -12,7 +12,7 @@ const projects = [
     url: 'https://bizika.pages.dev/',
     visual: (
       <div className="project-preview bizika-preview" aria-hidden="true">
-        <img src="/images1/bizika%20lMs%20-%20Copy.png" alt="" />
+        <img src="/images1/bizika%20lMs%20-%20Copy.png" alt="" width="1893" height="940" loading="lazy" decoding="async" />
       </div>
     ),
   },
@@ -26,7 +26,7 @@ const projects = [
     url: 'https://christthekingembakasi.top/',
     visual: (
       <div className="project-preview ctk-preview" aria-hidden="true">
-        <img src="/images1/ctk%20screenshot.png" alt="" />
+        <img src="/images1/ctk%20screenshot.png" alt="" width="1893" height="949" loading="lazy" decoding="async" />
       </div>
     ),
   },
@@ -40,7 +40,7 @@ const projects = [
     url: 'https://bizika-co-478683281554.europe-west2.run.app/',
     visual: (
       <div className="project-preview bizika-co-preview" aria-hidden="true">
-        <img src="/images1/bizika.cosc.png" alt="" />
+        <img src="/images1/bizika.cosc.png" alt="" width="1897" height="933" loading="lazy" decoding="async" />
       </div>
     ),
   },
@@ -52,7 +52,7 @@ function Projects() {
       <div className="section-label">A FEW THINGS I&apos;VE MADE</div>
       <div className="projects-heading">
         <h2>Selected <span>work.</span></h2>
-        <p>A few inspiration on what i have put into work .</p>
+        <p>Websites and digital products built with thoughtful design and modern web technology.</p>
       </div>
       <div className="project-grid">
         {projects.map((project) => (

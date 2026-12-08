@@ -14,7 +14,20 @@ function Contact() {
     if (!turnstileSiteKey || !turnstileContainer.current) return
 
     let disposed = false
-    const script = document.createElement('script')
+    let scriptRequested = false
+    let observer
+    let script
+    const loadTurnstile = () => {
+      if (disposed || scriptRequested) return
+      scriptRequested = true
+      script = document.createElement('script')
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
+      script.async = true
+      script.defer = true
+      script.addEventListener('load', handleLoad)
+      script.addEventListener('error', handleError)
+      document.head.appendChild(script)
+    }
     const handleLoad = () => {
       if (disposed || !window.turnstile || !turnstileContainer.current) return
 
@@ -33,18 +46,26 @@ function Contact() {
       setStatus({ kind: 'error', message: 'Verification failed to load. Please try again.' })
     }
 
-    script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
-    script.async = true
-    script.defer = true
-    script.addEventListener('load', handleLoad)
-    script.addEventListener('error', handleError)
-    document.head.appendChild(script)
+    if ('IntersectionObserver' in window) {
+      observer = new IntersectionObserver((entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          observer.disconnect()
+          loadTurnstile()
+        }
+      }, { rootMargin: '200px 0px' })
+      observer.observe(turnstileContainer.current)
+    } else {
+      loadTurnstile()
+    }
 
     return () => {
       disposed = true
-      script.removeEventListener('load', handleLoad)
-      script.removeEventListener('error', handleError)
-      script.remove()
+      observer?.disconnect()
+      if (script) {
+        script.removeEventListener('load', handleLoad)
+        script.removeEventListener('error', handleError)
+        script.remove()
+      }
 
       if (turnstileWidgetId.current && window.turnstile) {
         window.turnstile.remove(turnstileWidgetId.current)

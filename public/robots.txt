@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mugendiportofolio-nu.vercel.app/sitemap.xml
